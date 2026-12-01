@@ -1,9 +1,16 @@
-# Live-source demo selection
+# Historical Studionet demo (not a live result)
 
-Use FDA's enforcement search or openFDA food enforcement endpoint to select an exact recall_number with a nonempty product_description and code_info. Do not infer the enforcement ID from a press release. Record the exact returned values and select an explicitly named lot for the positive case. A different lot should return HOLD_UNKNOWN unless explicit scope evidence supports a match. The candidate does not currently implement an exclusion verdict or authorize inventory release.
+Historical terminated recall; not a current recall advisory. Mirror record supplies the candidate; official openFDA response must be checked by the contract. Control lot is synthetic and does not imply safety.
 
-Official endpoint: https://api.fda.gov/food/enforcement.json?limit=1
-Official data documentation: https://open.fda.gov/apis/food/enforcement/
-Enforcement reports: https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/enforcement-reports
+Example fields in order: `F-0904-2020`, `Pure Planet Organic Parasite Cleanse 174g Glass Jar Item 52700`, `72746`.
+Control: replace final field with `72747`. These are candidate inputs, not observed verdicts.
 
-FDA JSON was not accessible from the research environment; no specific FDA API record has been verified here. No on-chain verdict yet.
+Sources: https://api.fda.gov/food/enforcement.json?search=recall_number%3A%22F-0904-2020%22&limit=2
+
+Context: https://www.checkmyfood.net/recalls/organic-by-nature-inc
+
+1. Connect owner on Studionet; choose a different reviewer wallet.
+2. Load historical example, sign open_case, verify FINALIZED and readback.
+3. Assess evidence, verify decision and revision.
+4. Propose protective hold, switch reviewer and acknowledge. This is a signed declaration, not a physical action.
+5. Run control in a fresh case; record actual result without forcing a verdict.
