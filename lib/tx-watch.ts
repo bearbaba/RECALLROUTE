@@ -8,7 +8,7 @@ export async function watchTransaction(options:{
  for(;;){
   attempt++;
   try{
-   const s=confirmed??await options.load();
+   const s:ChainSnapshot=confirmed??await options.load();
    if(!s||typeof s.hash!=="string"||s.hash.toLowerCase()!==options.hash.toLowerCase()||typeof s.verified!=="boolean"||typeof s.terminalFailure!=="boolean")throw Error("Invalid transaction snapshot");
    if(s.terminalFailure)return s;
    if(s.verified){
