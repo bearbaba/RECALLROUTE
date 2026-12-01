@@ -94,6 +94,8 @@ class CrossContractTests(unittest.TestCase):
         self.anchor.open_case(ID,*self.args,REVIEWER)
     def assess(self):
         self.tribunal.assess(ID,0)
+    def test_explicit_constructor(self):
+        self.assertIn('__init__', Registry.__dict__)
     def test_duplicate_and_same_reviewer(self):
         with self.assertRaises(Exception): self.anchor.open_case(ID,*self.args,REVIEWER)
         with self.assertRaises(Exception): self.anchor.open_case("2"*32,*self.args,OWNER)

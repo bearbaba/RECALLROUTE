@@ -21,6 +21,9 @@ def address(value):
 class RecallRegistry(gl.Contract):
     cases: TreeMap[str,str]
 
+    def __init__(self):
+        pass
+
     @gl.public.write
     def open_case(self,case_id: str,recall_number: str, product: str, lot: str,reviewer: str) -> None:
         if not recall_number.startswith("F-") or not token(recall_number,32) or not product.strip() or len(product)>200 or not lot.strip() or len(lot)>100:
