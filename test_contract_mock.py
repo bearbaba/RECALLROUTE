@@ -44,7 +44,7 @@ fake.Address=str
 fake.u32=int
 fake.TreeMap=dict
 sys.modules["genlayer"]=fake
-spec=importlib.util.spec_from_file_location("candidate","contracts/RecallRoute.py")
+spec=importlib.util.spec_from_file_location("candidate","prototypes/RecallRoute.py")
 mod=importlib.util.module_from_spec(spec)
 sys.modules["candidate"]=mod
 spec.loader.exec_module(mod)

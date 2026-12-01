@@ -1,5 +1,9 @@
-# Frontend verification
+# RECALLROUTE — V1.0 release candidate
 
-Install dependencies with npm install, then npm run typecheck and npm run build. Deploy the candidate contract in GenLayer Studio first, then set NEXT_PUBLIC_CONTRACT_ADDRESS to the exact deployed address and rebuild. The app disables writes when no address is configured. Connect a Studionet wallet; open a new uniquely identified case; wait for accepted finalized execution and matched readback; assess the case; read revision history. A saved pending hash can be resumed without re-signing. No verified live case is claimed yet. Never send real GEN.
+Deploy two Intelligent Contracts in order on Studionet:
+1. `contracts/RecallTribunal.py` — no constructor parameters. Anchors immutable scope and reviewer, evaluates official FDA evidence through validator consensus, and preserves revisions.
+2. `contracts/RecallActionLedger.py` — constructor `tribunal_address` is the deployed first contract address. Checks pinned tribunal, scope and decision digests, signer roles, stale revisions and replay.
 
-The UI reuses the transaction compatibility approach previously used in BRIEFBOUND. Actual SDK build and Studio compatibility remain release gates.
+Set NEXT_PUBLIC_TRIBUNAL_ADDRESS and NEXT_PUBLIC_GATE_ADDRESS and rebuild. Use two distinct testnet wallets and the website root. No real GEN. No live deployment claimed. Hold acknowledgement is a signed declaration, not proof of physical quarantine. Missing evidence never authorizes release.
+
+Run python -m unittest -v, npm install, npm run typecheck, npm run build. See docs/LIVE-DEMO.md. Mock tests are not GenVM proof. Earlier single-contract prototype retained in prototypes/ for regression testing; earlier three-contract experiments remain in Git history.

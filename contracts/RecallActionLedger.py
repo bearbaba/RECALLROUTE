@@ -19,40 +19,37 @@ def address(value):
     return Address(value).as_hex.lower()
 
 @gl.contract_interface
-class AnchorAPI:
-    class View:
-        def get_case(self,case_id: str) -> str: ...
-        def get_protocol_version(self) -> str: ...
-    class Write:
-        pass
-
-@gl.contract_interface
 class TribunalAPI:
     class View:
+        def get_case(self,case_id: str) -> str: ...
         def get_decision(self,case_id: str) -> str: ...
-        def get_anchor(self) -> str: ...
         def get_protocol_version(self) -> str: ...
     class Write:
         pass
 
 class RecallActionLedger(gl.Contract):
-    anchor: Address
     tribunal: Address
     records: TreeMap[str,str]
 
-    def __init__(self,anchor_address: str,tribunal_address: str):
-        self.anchor=Address(anchor_address)
+    def __init__(self,tribunal_address: str):
         self.tribunal=Address(tribunal_address)
+        if self.tribunal.as_hex.lower()=="0x"+"0"*40:
+            raise Exception("nonzero tribunal required")
 
     def _current(self,case_id: str):
-        a=AnchorAPI(self.anchor).view()
         t=TribunalAPI(self.tribunal).view()
-        if a.get_protocol_version()!="recallroute-anchor-v1" or t.get_protocol_version()!="recallroute-tribunal-v1" or t.get_anchor()!=self.anchor.as_hex.lower():
-            raise Exception("incompatible contract binding")
-        scope=json.loads(a.get_case(case_id))
+        if t.get_protocol_version()!="recallroute-tribunal-v1":
+            raise Exception("incompatible tribunal")
+        scope=json.loads(t.get_case(case_id))
         d=json.loads(t.get_decision(case_id))
-        if scope.get("case_id")!=case_id or d.get("case_id")!=case_id or d.get("anchor")!=self.anchor.as_hex.lower() or d.get("scope_hash")!=scope.get("scope_hash") or not d.get("decision_hash") or not d.get("revision"):
+        if scope.get("case_id")!=case_id or d.get("case_id")!=case_id or d.get("scope_hash")!=scope.get("scope_hash") or not d.get("decision_hash") or not d.get("revision"):
             raise Exception("no matching consensus decision")
+        scope_data=dict(scope)
+        scope_hash=scope_data.pop("scope_hash",None)
+        decision_data=dict(d)
+        decision_hash=decision_data.pop("decision_hash",None)
+        if scope_hash!=digest(scope_data) or decision_hash!=digest(decision_data):
+            raise Exception("invalid evidence digest")
         return scope,d
 
     def _key(self,case_id: str,revision: int):
@@ -60,7 +57,7 @@ class RecallActionLedger(gl.Contract):
 
     @gl.public.view
     def get_bindings(self) -> str:
-        return encode({"anchor":self.anchor.as_hex.lower(),"tribunal":self.tribunal.as_hex.lower()})
+        return encode({"tribunal":self.tribunal.as_hex.lower()})
 
     @gl.public.view
     def get_record(self,case_id: str,revision: u32) -> str:
