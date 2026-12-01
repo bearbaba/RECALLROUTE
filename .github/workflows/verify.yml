@@ -1,0 +1,25 @@
+name: Verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Offline policy tests and contract syntax
+        run: |
+          python3 -m unittest -v
+          python3 -m py_compile contracts/*.py
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck and production build
+        run: |
+          npm run typecheck
+          npm run build
