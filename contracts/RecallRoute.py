@@ -31,10 +31,12 @@ class RecallRoute(gl.Contract):
         self.next_id = u32(1)
 
     @gl.public.write
-    def open_case(self, recall_number: str, product: str, lot: str) -> None:
+    def open_case(self, case_id: str, recall_number: str, product: str, lot: str) -> None:
         if not token(recall_number, 32) or not product.strip() or len(product) > 200 or not lot.strip() or len(lot) > 100:
             raise Exception("invalid inventory identity")
-        cid = str(int(self.next_id))
+        if len(case_id) != 32 or any(c not in "0123456789abcdef" for c in case_id) or case_id in self.cases:
+            raise Exception("invalid or existing case ID")
+        cid = case_id
         self.next_id = u32(int(self.next_id) + 1)
         self.cases[cid] = Case(gl.message.sender_address, recall_number, product.strip(), lot.strip(), u32(0), "PENDING", "")
 
