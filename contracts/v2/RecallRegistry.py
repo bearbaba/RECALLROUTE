@@ -41,4 +41,4 @@ class RecallRegistry(gl.Contract):
 
     @gl.public.view
     def get_protocol_version(self) -> str:
-        return "recallroute-anchor-v2"
+        return "recallroute-anchor-v1"

@@ -36,7 +36,7 @@ class ScopeTribunal(gl.Contract):
 
     def _scope(self,case_id: str):
         api=AnchorAPI(self.anchor).view()
-        if api.get_protocol_version()!="recallroute-anchor-v2":
+        if api.get_protocol_version()!="recallroute-anchor-v1":
             raise Exception("incompatible anchor")
         scope=json.loads(api.get_case(case_id))
         if scope.get("case_id")!=case_id:
@@ -114,4 +114,4 @@ class ScopeTribunal(gl.Contract):
 
     @gl.public.view
     def get_protocol_version(self) -> str:
-        return "recallroute-tribunal-v2"
+        return "recallroute-tribunal-v1"
