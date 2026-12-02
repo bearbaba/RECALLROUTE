@@ -26,9 +26,37 @@ One complete wallet-signed case, recorded through the application UI. The operat
 
 Total displayed fee estimates: 0.001514629 test GEN; not an independently reconciled fee total.
 
+## Recorded synthetic control lifecycle — 2026-12-02
+
+The two original recordings show the same case, lot and revision. The following transaction hashes were transcribed from the finalized application receipts. These are UI-observed results, not independent Explorer RPC verification.
+
+- Case ID: `5b05092bd40145d4ac86f99e6095fa1d`
+- Recall: `F-0904-2020`; same product as the matched case.
+- Synthetic control lot: `72747`; revision 1.
+- Decision: `HOLD_UNKNOWN`; reason: no explicit scope match; no supporting excerpt recorded.
+- Owner and reviewer: same distinct wallets as above.
+- Response: `ESCALATE_TO_RECALL_OFFICER`; final state `ACKNOWLEDGED`.
+- Final UI: timeline 4/4, chain linkage Verified.
+
+| Step | Observed receipt and source recording | Transaction |
+| --- | --- | --- |
+| Inventory registration | Clip 1, 01:05; FINALIZED, CONSENSUS ACCEPTED, EXECUTION SUCCESS, STATE VERIFIED | [Explorer](https://explorer-studio.genlayer.com/tx/0xd1c6517ee2d141645970f3b343592a9f37bb2514900f96e19efdcba765c6ee99) |
+| FDA assessment | Clip 1, 02:24; HOLD_UNKNOWN, finalized and state verified | [Explorer](https://explorer-studio.genlayer.com/tx/0xf8859053cfb44b9fefbd50a8d5ff7684680c5a7eb65f8b834487b26eafa2d159) |
+| Escalation proposal | Clip 2, 01:20 and 01:36; PROPOSED, finalized and state verified | [Explorer](https://explorer-studio.genlayer.com/tx/0xd469dca0ade5745f327306cfa5096817cd4a684e4405c713791031b91b0c1089) |
+| Reviewer acknowledgement | Clip 2, 04:32; ACKNOWLEDGED, FINALIZED, CONSENSUS ACCEPTED, EXECUTION SUCCESS, STATE VERIFIED | [Explorer](https://explorer-studio.genlayer.com/tx/0x376b7ad29d988208b2288aa38cde937626d65ac1d313ec8017669e96f543cc51) |
+
+## Comparative validation
+
+| Lot | Decision | Protective response | Final status |
+| --- | --- | --- | --- |
+| 72746 (historical matched lot) | HOLD_MATCH | Quarantine | ACKNOWLEDGED |
+| 72747 (synthetic control) | HOLD_UNKNOWN | Escalation to recall officer | ACKNOWLEDGED |
+
+[Reviewer handoff CI — successful](https://github.com/bearbaba/RECALLROUTE/actions/runs/46863569021). The recordings demonstrate normal-path wallet-signed lifecycles, not adversarial live tests. Video link pending publication.
+
 ## Reproduce or inspect
 
-Connect a Studionet wallet and assign a different reviewer wallet. In Register lot, load Example and sign registration. In Assess notice, sign assessment and inspect the evidence. In Response, propose the hold. Switch to the assigned reviewer, retrieve the same case if necessary, return to Response and acknowledge. Wait for final execution and state readback after each write. To inspect the recorded case without writing, retrieve the case ID above and open Assess notice, Response and Evidence archive.
+Connect a Studionet wallet and assign a different reviewer wallet. In Register lot, load Example and sign registration. In Assess notice, sign assessment and inspect the evidence. In Response, propose the hold. Switch to the assigned reviewer, retrieve the same case if necessary, return to Response and acknowledge. Wait for final execution and state readback after each write. To inspect the recorded case without writing, retrieve either recorded case ID and open Assess notice, Response and Evidence archive.
 
 - [RecallTribunal](https://explorer-studio.genlayer.com/address/0x6596C963058A98F42498f7970B2f18da6B249eCb)
 - [RecallActionLedger](https://explorer-studio.genlayer.com/address/0xB607e25b3Ca549aA1eFffC1e2568C9b94A2A4558)
@@ -37,4 +65,4 @@ Connect a Studionet wallet and assign a different reviewer wallet. In Register l
 
 ## Limitations
 
-Historical demo only; not a current recall advisory or a safety determination. An acknowledgement is a signed declaration, not evidence of physical quarantine. No release authorization exists. The synthetic control lot and negative-path live tests are not part of this recorded lifecycle. Mock tests are not GenVM proof. Video link has not yet been supplied.
+Historical demo only; not a current recall advisory or a safety determination. An acknowledgement is a signed declaration, not evidence of physical quarantine. No release authorization exists. The synthetic control is a second normal-path live lifecycle, not a real inventory lot. Adversarial authorization, replay and stale-revision negative-path live tests have not been demonstrated here. Mock tests are not GenVM proof. Video link has not yet been supplied.
