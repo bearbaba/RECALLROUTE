@@ -14,5 +14,5 @@ Context: https://www.checkmyfood.net/recalls/organic-by-nature-inc
 1. Connect owner on Studionet; choose a different reviewer wallet.
 2. Load historical example, sign open_case, verify FINALIZED and readback.
 3. Assess evidence, verify decision and revision.
-4. Propose protective hold, switch reviewer and acknowledge. This is a signed declaration, not a physical action.
+4. Propose protective hold, switch reviewer and acknowledge. Use Copy reviewer handoff link to open the exact case in a separate browser, or retrieve the case ID directly in Response. The shared link is read-only and does not sign anything. This is a signed declaration, not a physical action.
 5. Optional separate control test: use a fresh case and record the actual result without forcing a verdict.

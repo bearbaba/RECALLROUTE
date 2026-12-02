@@ -21,6 +21,6 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Typecheck and production build
         run: |
-          npx tsx --test lib/tx-watch.test.ts
+          npx tsx --test lib/tx-watch.test.ts lib/case-navigation.test.ts
           npm run typecheck
           npm run build
