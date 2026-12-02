@@ -5,6 +5,7 @@
 One complete wallet-signed case, recorded through the application UI. The operator supplied the transaction links and UI readback showing FINALIZED, CONSENSUS ACCEPTED, EXECUTION SUCCESS and STATE VERIFIED for each step. This documentation records that observed application output; the links allow independent inspection. It is not an independent audit.
 
 - Application: https://recallroute-iota.vercel.app
+- [Narrated YouTube demonstration](https://youtu.be/GOiv390Mauk) — synthetic control lifecycle, with a comparison to the earlier matched-lot case.
 - Case ID: `62b5d032541349a6b4e34ddff4929d4c`
 - Recall: `F-0904-2020` (historical terminated recall)
 - Product: Pure Planet Organic Parasite Cleanse 174g Glass Jar Item 52700
@@ -52,7 +53,7 @@ The two original recordings show the same case, lot and revision. The following 
 | 72746 (historical matched lot) | HOLD_MATCH | Quarantine | ACKNOWLEDGED |
 | 72747 (synthetic control) | HOLD_UNKNOWN | Escalation to recall officer | ACKNOWLEDGED |
 
-[Reviewer handoff CI — successful](https://github.com/bearbaba/RECALLROUTE/actions/runs/46863569021). The recordings demonstrate normal-path wallet-signed lifecycles, not adversarial live tests. Video link pending publication.
+[Reviewer handoff CI — successful](https://github.com/bearbaba/RECALLROUTE/actions/runs/46863569021). The recordings demonstrate normal-path wallet-signed lifecycles, not adversarial live tests. Watch the [edited, narrated demonstration](https://youtu.be/GOiv390Mauk). The source recording timestamps above refer to the original clips, not the edited YouTube timeline.
 
 ## Reproduce or inspect
 
@@ -65,4 +66,4 @@ Connect a Studionet wallet and assign a different reviewer wallet. In Register l
 
 ## Limitations
 
-Historical demo only; not a current recall advisory or a safety determination. An acknowledgement is a signed declaration, not evidence of physical quarantine. No release authorization exists. The synthetic control is a second normal-path live lifecycle, not a real inventory lot. Adversarial authorization, replay and stale-revision negative-path live tests have not been demonstrated here. Mock tests are not GenVM proof. Video link has not yet been supplied.
+Historical demo only; not a current recall advisory or a safety determination. An acknowledgement is a signed declaration, not evidence of physical quarantine. No release authorization exists. The synthetic control is a second normal-path live lifecycle, not a real inventory lot. Adversarial authorization, replay and stale-revision negative-path live tests have not been demonstrated here. Mock tests are not GenVM proof.
