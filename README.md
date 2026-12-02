@@ -2,7 +2,7 @@
 
 **Evidence-driven food recall response governance on GenLayer Studionet.**
 
-[Live application](https://recallroute-iota.vercel.app) · [Project Explorer evidence](docs/PROJECT-EXPLORER.md) · [Live demo guide](docs/LIVE-DEMO.md)
+[Live application](https://recallroute-iota.vercel.app) · [Project Explorer evidence](docs/PROJECT-EXPLORER.md) · [Live demo guide](docs/LIVE-DEMO.md) · [Watch the narrated demo](https://youtu.be/GOiv390Mauk)
 
 RECALLROUTE binds an inventory lot and an independent reviewer to an official FDA recall notice. Decentralized AI consensus assesses exact product and lot scope; deterministic signer and revision checks govern protective responses. Missing evidence never authorizes release.
 
@@ -51,4 +51,4 @@ Earlier single-contract prototype retained in prototypes/ for regression testing
 
 ## Limitations
 
-Historical terminated FDA recall F-0904-2020 is used for demonstration only. HOLD_UNKNOWN does not mean safe; HOLD_MATCH does not establish the current physical condition of a lot. Acknowledgement is a signed declaration, not proof of physical quarantine. No release authorization exists. This is not FDA certification. The published demo video link is pending.
+Historical terminated FDA recall F-0904-2020 is used for demonstration only. HOLD_UNKNOWN does not mean safe; HOLD_MATCH does not establish the current physical condition of a lot. Acknowledgement is a signed declaration, not proof of physical quarantine. No release authorization exists. This is not FDA certification. The [narrated demo](https://youtu.be/GOiv390Mauk) presents the synthetic control lifecycle and compares the prior matched case; transaction waiting periods are shortened for presentation.
